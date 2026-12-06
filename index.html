@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="A playful, browser-based fictional incoming call simulator.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>CALL//SIM — Incoming Call Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#070b14;--panel:#101a2b;--line:#263750;--muted:#9aa9bf;--white:#f4f7ff;--cyan:#72e4ff;--green:#63f0b0;--red:#ff5471}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#1b3a5a 0,transparent 48%),linear-gradient(150deg,#080d18,#060910 70%);color:var(--white);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}.app{width:min(1040px,94vw);margin:auto;padding:24px 0 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.logo{font-weight:950;letter-spacing:.13em}.logo span{color:var(--cyan)}.status{font-size:11px;letter-spacing:.1em;color:var(--green);border:1px solid #285a4d;border-radius:30px;padding:6px 10px}
+.hero{text-align:center;margin:24px 0 26px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.22em;font-weight:800}.hero h1{font-size:clamp(2rem,6vw,3.8rem);letter-spacing:-.055em;line-height:1.03;margin:9px 0}.hero p{color:var(--muted);max-width:590px;margin:0 auto}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}.card{background:linear-gradient(145deg,#121f32ed,#0c1422ed);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,27px);box-shadow:0 25px 80px #0006}.card h2{font-size:16px;margin:0 0 18px}.field{display:block;margin:0 0 15px}.field span{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.field input,.field select{width:100%;background:#080f1b;border:1px solid #2b3c55;border-radius:12px;padding:13px;color:var(--white);outline:none}.field input:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #72e4ff18}.hint{font-size:11px;color:#8393aa;margin-top:12px}.btn{border:0;border-radius:13px;padding:13px 17px;font-weight:850;cursor:pointer;transition:transform .15s,filter .15s}.btn:active{transform:scale(.98)}.btn:hover{filter:brightness(1.08)}.primary{background:linear-gradient(110deg,#79eaff,#6da9ff);color:#07111e;width:100%;box-shadow:0 10px 30px #4ec8ff26}.outline{background:#101c2c;color:var(--white);border:1px solid #30445f}.preview{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:390px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 38%,#1a3b57 0,transparent 48%),linear-gradient(160deg,#111c2c,#090f1a)}.preview:before{content:"";position:absolute;inset:14px;border:1px solid #ffffff0d;border-radius:17px;pointer-events:none}.avatar{width:106px;height:106px;border-radius:50%;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,#1b6680,#293e72);border:1px solid #83eaff77;box-shadow:0 0 50px #50d9ff35;margin-bottom:18px}.call-label{font-size:10px;letter-spacing:.22em;color:var(--cyan);font-weight:850}.caller{font-size:clamp(25px,4vw,34px);font-weight:850;margin:8px 0 2px}.call-type{color:var(--muted);font-size:13px}.preview-actions{display:flex;gap:22px;margin-top:32px}.round{width:58px;height:58px;border:0;border-radius:50%;font-size:23px;color:white;cursor:pointer;box-shadow:0 9px 25px #0006}.round.red{background:linear-gradient(145deg,#ff667a,#d92e53)}.round.green{background:linear-gradient(145deg,#62efb0,#16a978)}.action-label{font-size:10px;color:#b4c1d3;margin-top:7px}.install{display:none;margin-top:16px}.install.show{display:block}.foot{text-align:center;color:#718198;font-size:11px;margin:22px 0 0}
+.overlay{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 35%,#183b55,#050912 70%)}.overlay.show{display:flex}.call-screen{width:min(440px,100%);min-height:min(760px,92dvh);border:1px solid #6edfff40;border-radius:32px;background:linear-gradient(160deg,#14263b,#080e19 72%);box-shadow:0 30px 100px #000b;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:42px 25px 32px;text-align:center;position:relative;overflow:hidden}.call-screen:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#46cfff13;filter:blur(35px);top:12%}.call-top,.call-person,.call-controls{position:relative}.call-top{font-size:11px;letter-spacing:.2em;color:var(--cyan)}.call-person{margin:auto 0}.call-person .avatar{width:132px;height:132px;font-size:52px;margin:0 auto 20px}.call-person h2{font-size:34px;margin:0}.call-person p{color:var(--muted);margin:7px 0}.call-controls{width:100%}.controls{display:flex;justify-content:center;gap:55px}.control-wrap{display:flex;flex-direction:column;align-items:center}.control-wrap .round{width:68px;height:68px;font-size:26px}.call-caption{font-size:11px;color:#9aabc1;margin-top:9px}.call-timer{font-variant-numeric:tabular-nums;color:var(--green);font-size:13px;min-height:22px}.end-call{margin-top:24px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17273b;border:1px solid #35516e;border-radius:14px;padding:10px 15px;color:#e9f7ff;font-size:12px;display:none;z-index:8}.toast.show{display:block}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{min-height:350px}.hero{margin-top:15px}.app{padding-top:18px}.top{margin-bottom:20px}}
+@media(prefers-reduced-motion:no-preference){.avatar{animation:glow 3s ease-in-out infinite alternate}.incoming .call-person{animation:rise .7s ease-out}@keyframes glow{to{box-shadow:0 0 65px #50d9ff55}}@keyframes rise{from{transform:translateY(10px);opacity:.6}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<main class="app">
+ <header class="top"><div class="logo">CALL<span>//</span>SIM</div><div class="status">● LOCAL DEMO MODE</div></header>
+ <section class="hero"><div class="eyebrow">INCOMING CALL STUDIO</div><h1>Make a moment.<br><span style="color:var(--cyan)">Fake a call.</span></h1><p>Create a fictional incoming-call screen for a harmless joke or demo. It runs in this browser — it never places or receives real phone calls.</p></section>
+ <section class="layout">
+  <div class="card">
+   <h2>Configure your caller</h2>
+   <label class="field"><span>CALLER NAME</span><input id="name" maxlength="32" value="Unknown Visitor" placeholder="e.g. Alien Headquarters"></label>
+   <label class="field"><span>CALLER LABEL</span><input id="label" maxlength="40" value="Probably has a question..." placeholder="A funny caller description"></label>
+   <label class="field"><span>AVATAR</span><select id="avatar"><option value="👽">👽 Alien</option><option value="🕵️">🕵️ Secret Agent</option><option value="🤖">🤖 Robot</option><option value="🐸">🐸 Frog</option><option value="👻">👻 Ghost</option><option value="🦖">🦖 Dinosaur</option><option value="📞">📞 Mystery Caller</option></select></label>
+   <label class="field"><span>CALL TYPE</span><select id="type"><option>Video call simulation</option><option>Voice call simulation</option><option>Priority call simulation</option></select></label>
+   <button class="btn primary" id="ring">▶ PREVIEW INCOMING CALL</button>
+   <button class="btn outline install" id="install">＋ INSTALL CALL//SIM</button>
+   <p class="hint">Tip: use a silly caller name. The visitor must press a button to answer or reject. This is a simulation, not a real call.</p>
+  </div>
+  <div class="card preview">
+   <div class="call-label">LIVE PREVIEW • SIMULATED</div>
+   <div class="avatar" id="previewAvatar">👽</div>
+   <div class="caller" id="previewName">Unknown Visitor</div>
+   <div class="call-type" id="previewType">Video call simulation</div>
+   <div class="preview-actions"><div><button class="round red" aria-label="Reject preview" id="previewReject">✕</button><div class="action-label">DECLINE</div></div><div><button class="round green" aria-label="Answer preview" id="previewAnswer">✓</button><div class="action-label">ANSWER</div></div></div>
+  </div>
+ </section>
+ <p class="foot">CALL//SIM is a fictional call-screen toy. No contacts, microphone, camera, phone service, or personal data are accessed.</p>
+</main>
+<div class="overlay incoming" id="overlay" role="dialog" aria-modal="true" aria-labelledby="callerTitle">
+ <div class="call-screen">
+  <div class="call-top">INCOMING • SIMULATED CALL</div>
+  <div class="call-person"><div class="avatar" id="screenAvatar">👽</div><h2 id="callerTitle">Unknown Visitor</h2><p id="screenLabel">Probably has a question...</p><p id="screenType">Video call simulation</p></div>
+  <div class="call-controls">
+   <div class="call-timer" id="timer"> </div>
+   <div class="controls" id="incomingControls">
+    <div class="control-wrap"><button class="round red" id="decline" aria-label="Decline simulated call">✕</button><span class="call-caption">DECLINE</span></div>
+    <div class="control-wrap"><button class="round green" id="answer" aria-label="Answer simulated call">✓</button><span class="call-caption">ANSWER</span></div>
+   </div>
+   <div class="end-call" id="endWrap" hidden><button class="btn outline" id="end">END SIMULATED CALL</button></div>
+  </div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ let deferredInstall=null, callInterval=null, seconds=0;
+ const data=()=>({name:$("name").value.trim()||"Unknown Caller",label:$("label").value.trim()||"A mysterious caller",avatar:$("avatar").value,type:$("type").value});
+ function sync(){const d=data();$("previewName").textContent=d.name;$("previewAvatar").textContent=d.avatar;$("previewType").textContent=d.type}
+ ["name","label","avatar","type"].forEach(id=>$(id).addEventListener("input",sync));
+ function toast(message){$("toast").textContent=message;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2400)}
+ function openCall(){const d=data();$("callerTitle").textContent=d.name;$("screenAvatar").textContent=d.avatar;$("screenLabel").textContent=d.label;$("screenType").textContent=d.type;$("overlay").classList.add("show");$("overlay").classList.add("incoming");$("incomingControls").hidden=false;$("endWrap").hidden=true;$("timer").textContent="";seconds=0;stopTimer()}
+ function stopTimer(){if(callInterval)clearInterval(callInterval);callInterval=null}
+ function answer(){ $("overlay").classList.remove("incoming");$("incomingControls").hidden=true;$("endWrap").hidden=false;$("timer").textContent="Connected • 00:00";seconds=0;callInterval=setInterval(()=>{seconds++;$("timer").textContent="Demo connected • "+String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")},1000);toast("Simulated call answered — no real call was made.")}
+ function closeCall(message){stopTimer();$("overlay").classList.remove("show");if(message)toast(message)}
+ $("ring").addEventListener("click",openCall);$("previewAnswer").addEventListener("click",()=>{openCall();answer()});$("previewReject").addEventListener("click",()=>toast("Preview declined. No call was placed."));
+ $("answer").addEventListener("click",answer);$("decline").addEventListener("click",()=>closeCall("Simulated call declined."));$("end").addEventListener("click",()=>closeCall("Demo call ended."));
+ $("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closeCall("Demo closed.")});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCall("Demo closed.")});
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("install").classList.add("show")});
+ $("install").addEventListener("click",async()=>{if(!deferredInstall){toast("Use your browser menu → Install app or Add to Home Screen.");return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("install").classList.remove("show")});
+ if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+ sync();
+})();
+</script>
+</body>
+</html>
